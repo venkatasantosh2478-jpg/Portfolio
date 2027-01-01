@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUp, Eye, Loader2, LogOut, Plus, Save, Send, Trash2, Upload, ChevronDown, ChevronRight } from 'lucide-react';
+import { ArrowDown, ArrowUp, Eye, EyeOff, Loader2, LogOut, Plus, Save, Send, Trash2, Upload, ChevronDown, ChevronRight } from 'lucide-react';
 import type { Session } from '@supabase/supabase-js';
 import defaults from '../data/defaultContent.json';
 import { BUCKET, backendConfigured, supabase } from '../lib/supabase';
@@ -289,8 +289,10 @@ export default function Admin() {
   const [session, setSession] = useState<Session | null>(null);
   const [ready, setReady] = useState(false);
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  const [adminErr, setAdminErr] = useState('');
   const [email, setEmail] = useState('');
   const [pw, setPw] = useState('');
+  const [showPw, setShowPw] = useState(false);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -307,17 +309,29 @@ export default function Admin() {
 
   // Authorization is decided server-side (`is_admin()` checks the admins table by auth.uid()).
   useEffect(() => {
-    if (!session || !supabase) return setIsAdmin(null);
-    supabase.rpc('is_admin').then(({ data, error }) => setIsAdmin(!error && data === true));
+    if (!session || !supabase) {
+      setIsAdmin(null);
+      setAdminErr('');
+      return;
+    }
+    supabase.rpc('is_admin').then(({ data, error }) => {
+      if (error) {
+        setIsAdmin(false);
+        setAdminErr(error.message);
+        return;
+      }
+      setAdminErr('');
+      setIsAdmin(data === true);
+    });
   }, [session]);
 
   async function login(e: React.FormEvent) {
     e.preventDefault();
     if (!supabase) return;
     setBusy(true); setErr('');
-    const { error } = await supabase.auth.signInWithPassword({ email, password: pw });
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: pw });
     setBusy(false);
-    if (error) setErr('Sign-in failed. Check your email and password.');
+    if (error) setErr(error.message || 'Sign-in failed. Check your email and password.');
   }
 
   const shell = (children: React.ReactNode) => (
@@ -368,7 +382,15 @@ export default function Admin() {
       <form onSubmit={login} className="space-y-4">
         <h1 className="font-display text-2xl font-bold">Owner sign-in</h1>
         <div><label htmlFor="em" className={lbl}>Email</label><input id="em" type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} className={inp} /></div>
-        <div><label htmlFor="pw" className={lbl}>Password</label><input id="pw" type="password" required autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} className={inp} /></div>
+        <div>
+          <label htmlFor="pw" className={lbl}>Password</label>
+          <div className="relative">
+            <input id="pw" type={showPw ? 'text' : 'password'} required autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} className={inp + ' pr-10'} />
+            <button type="button" onClick={() => setShowPw((s) => !s)} aria-label={showPw ? 'Hide password' : 'Show password'} className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white">
+              {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
+            </button>
+          </div>
+        </div>
         {err && <p role="alert" className="text-sm text-rose-400">{err}</p>}
         <button disabled={busy} className="w-full rounded-lg bg-gradient-to-r from-blue-500 to-violet-600 py-2.5 font-semibold disabled:opacity-50">{busy ? 'Signing in…' : 'Sign in'}</button>
       </form>,
@@ -376,11 +398,19 @@ export default function Admin() {
   if (isAdmin === null) return shell(<p className="text-center text-slate-400">Verifying access…</p>);
   if (!isAdmin)
     return shell(
-      <>
-        <h1 className="font-display text-2xl font-bold">Not authorized</h1>
-        <p className="mt-3 text-sm text-slate-300">This account is not the portfolio owner.</p>
-        <button onClick={() => supabase?.auth.signOut()} className="mt-6 rounded-lg border border-white/15 px-4 py-2 text-sm">Sign out</button>
-      </>,
+      <div className="space-y-4">
+        <h1 className="font-display text-2xl font-bold">{adminErr ? 'Database setup incomplete' : 'Not authorized'}</h1>
+        {adminErr ? (
+          <p className="text-sm text-slate-300">
+            You signed in as <strong>{session.user.email}</strong>, but the admin check failed: <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs text-rose-300">{adminErr}</code>. Run <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs">supabase/schema.sql</code> in your Supabase SQL Editor first.
+          </p>
+        ) : (
+          <p className="text-sm text-slate-300">
+            You signed in as <strong>{session.user.email}</strong>, but this account is not yet registered in <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs">public.admins</code>. Run the final <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs">insert into public.admins</code> SQL line in Supabase SQL Editor.
+          </p>
+        )}
+        <button onClick={() => supabase?.auth.signOut()} className="rounded-lg border border-white/15 px-4 py-2 text-sm hover:bg-white/10">Sign out</button>
+      </div>,
     );
   return <Panel session={session} />;
 }
