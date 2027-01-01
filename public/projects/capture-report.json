@@ -1,0 +1,59 @@
+{
+  "capturedAt": "2027-01-01T17:02:17.805Z",
+  "report": {
+    "local-domains": [
+      {
+        "name": "signin",
+        "url": "https://local-domains-1.base44.app/",
+        "final": "https://local-domains-1.base44.app/login"
+      }
+    ],
+    "bharat-heritage": [
+      {
+        "name": "home",
+        "url": "https://vegan-map-my-voyage.base44.app/",
+        "final": "https://vegan-map-my-voyage.base44.app/"
+      },
+      {
+        "name": "heritage",
+        "url": "https://vegan-map-my-voyage.base44.app/heritage",
+        "final": "https://vegan-map-my-voyage.base44.app/heritage"
+      },
+      {
+        "name": "events",
+        "url": "https://vegan-map-my-voyage.base44.app/events",
+        "final": "https://vegan-map-my-voyage.base44.app/events"
+      },
+      {
+        "name": "stories",
+        "url": "https://vegan-map-my-voyage.base44.app/stories",
+        "final": "https://vegan-map-my-voyage.base44.app/stories"
+      },
+      {
+        "name": "mobile"
+      }
+    ],
+    "skills-map": [
+      {
+        "name": "home",
+        "url": "https://sophisticated-skill-map-path.base44.app/",
+        "final": "https://sophisticated-skill-map-path.base44.app/"
+      },
+      {
+        "name": "features",
+        "url": "https://sophisticated-skill-map-path.base44.app/",
+        "final": "https://sophisticated-skill-map-path.base44.app/"
+      },
+      {
+        "name": "mobile"
+      }
+    ],
+    "nuro-ai": [
+      {
+        "name": "signin",
+        "url": "https://nuroai.base44.app/",
+        "final": "https://nuroai.base44.app/login?from_url=https%3A%2F%2Fnuroai.base44.app%2F"
+      }
+    ]
+  }
+}

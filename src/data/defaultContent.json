@@ -1,0 +1,551 @@
+{
+  "profile": {
+    "name": "Santosh",
+    "headline": "Student | Developer | Innovator",
+    "heroHeadline": "Turning Ideas Into Meaningful Digital Experiences.",
+    "heroDescription": "I'm a Computer Science and Engineering student passionate about technology, innovation and building practical digital solutions. I enjoy exploring emerging technologies, developing products and transforming real-world problems into meaningful experiences.",
+    "philosophy": "Build something meaningful, not just something impressive.",
+    "photo": "/santosh.jpg",
+    "email": "venkatasantosh2478@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/santosh-pennam-5671413b7",
+    "github": "https://github.com/venkatasantosh2478-jpg",
+    "resumePdf": "/Santosh_Resume.pdf",
+    "footerTagline": "Building meaningful digital experiences through technology, creativity and innovation."
+  },
+  "about": {
+    "qualification": "B.Tech",
+    "branch": "Computer Science and Engineering",
+    "institution": "Nadimpalli Satyanarayana Raju Institute of Technology",
+    "year": "Second Year",
+    "graduationYear": "[Graduation year — to be added]",
+    "paragraphs": [
+      "I'm a Computer Science and Engineering student driven by curiosity, creativity and a passion for building technology-driven solutions.",
+      "My interests extend beyond programming into product development, artificial intelligence, innovation and entrepreneurship.",
+      "I enjoy understanding real-world problems, exploring different approaches and developing digital products that create practical value.",
+      "I believe learning should go beyond theory. Every project is an opportunity to experiment, improve my technical knowledge and understand how technology can make a meaningful difference."
+    ],
+    "interests": [
+      "Software development",
+      "Artificial intelligence",
+      "Product development",
+      "Emerging technologies",
+      "Entrepreneurship and startups",
+      "Practical problem solving",
+      "Continuous learning"
+    ],
+    "timeline": [
+      {
+        "label": "Education",
+        "title": "B.Tech in Computer Science and Engineering",
+        "text": "Second-year student at Nadimpalli Satyanarayana Raju Institute of Technology."
+      },
+      {
+        "label": "Building",
+        "title": "Launching real products",
+        "text": "Built and deployed platforms across civic tech, business solutions, heritage tourism, education and career development."
+      },
+      {
+        "label": "Community",
+        "title": "Google Gemini Student Ambassador",
+        "text": "Introduced fellow students to AI and helped them explore product trials and practical AI applications."
+      },
+      {
+        "label": "Hackathon",
+        "title": "Smart India Hackathon — internal round",
+        "text": "Recognized among the Top 25 teams in the college-level internal selection."
+      },
+      {
+        "label": "Next",
+        "title": "Software, AI and product ambitions",
+        "text": "Continuing to learn, experiment and turn ideas into practical solutions — with startups and emerging technologies in view."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "p1",
+      "slug": "gvmc-transparency-dashboard",
+      "title": "GVMC Transparency Dashboard",
+      "shortTitle": "GVMC Transparency Dashboard",
+      "categories": [
+        "Government / Civic Tech",
+        "Social Impact"
+      ],
+      "status": "deployed",
+      "statusNote": "Deployed product — live at the URL below.",
+      "tagline": "Bringing transparency and accountability to municipal budgets through a public-facing digital platform.",
+      "description": "A public-facing municipal accountability platform designed around Greater Visakhapatnam Municipal Corporation, making ward-level budgets, spending and project status visible to citizens.",
+      "liveUrl": "https://gvmc-transparency-dashboard-copy-e81acbd5.base44.app",
+      "thumb": "/projects/gvmc/home.webp",
+      "screenshots": [
+        {
+          "src": "/projects/gvmc/home.webp",
+          "caption": "Ward Expenditure Explorer — citywide ward utilisation map and per-ward budget summary."
+        },
+        {
+          "src": "/projects/gvmc/compare.webp",
+          "caption": "City Comparison — ward leaderboard ranked by budget utilisation."
+        },
+        {
+          "src": "/projects/gvmc/complaints.webp",
+          "caption": "Citizen Complaint Portal — reported issues with ward references and status."
+        },
+        {
+          "src": "/projects/gvmc/mobile.webp",
+          "caption": "Mobile layout of the live site."
+        }
+      ],
+      "features": [
+        "Ward-wise budget tracking",
+        "Allocated vs spent comparison",
+        "Department-wise spending visibility",
+        "Monthly spending trends",
+        "Ward budget utilization visualization",
+        "Public project ledger",
+        "Contractor and project status information",
+        "Tender browsing and bidding workflows",
+        "Citizen complaints with photographs and ward references",
+        "Daily expense ledger",
+        "Audit-oriented approval workflow for editing past expense entries",
+        "Role-based dashboards: Commissioner, Finance, Operations, Contractor, Admin"
+      ],
+      "overview": "The GVMC Transparency Dashboard is a public-facing platform that presents municipal budget information for Greater Visakhapatnam Municipal Corporation in a way citizens can explore. The public site includes a ward expenditure explorer, a city comparison view, tenders and a citizen complaint portal.",
+      "problem": "Municipal budgets are often hard for residents to see and understand at ward level, which makes it difficult to hold spending and project delivery accountable.",
+      "solution": "A single digital platform that shows allocated versus spent budgets ward by ward, exposes project and contractor status, opens tenders to bidding and gives citizens a direct channel to report issues — with role-based dashboards and an audit-oriented approval flow for internal users.",
+      "workflows": [
+        "A citizen picks a ward and sees its allocated budget, spend and utilisation.",
+        "A citizen compares wards on a leaderboard ranked by budget utilisation.",
+        "A contractor browses open tenders and applies with a bid.",
+        "A resident reports an issue with a photograph and ward reference; it appears in the public complaint list with a status.",
+        "Authorised staff (Commissioner, Finance, Operations, Admin) use role-based dashboards; edits to earlier expense entries go through an approval workflow."
+      ],
+      "contribution": "[Editable — describe your personal contribution to this project. Not yet confirmed.]",
+      "stack": "[Editable — technology stack not yet confirmed.]",
+      "challenges": "[Editable — add the key challenges you faced and what you learned while building this project.]",
+      "accent": "#0f766e",
+      "published": true,
+      "resumeBlurb": "Public municipal budget transparency, ward-level financial visibility and project accountability."
+    },
+    {
+      "id": "p2",
+      "slug": "local-domains",
+      "title": "Local Domains — NexusCore Business Solutions",
+      "shortTitle": "Local Domains",
+      "categories": [
+        "Business Solutions",
+        "AI / Technology"
+      ],
+      "status": "deployed",
+      "statusNote": "Deployed product — live at the URL below. The app opens at a sign-in screen, so internal screens are not shown.",
+      "tagline": "Helping local businesses discover digital opportunities and access technology-driven solutions.",
+      "description": "A digital ecosystem connecting local businesses, entrepreneurs and technology-driven business services — from service requests and AI advertising to team and project management.",
+      "liveUrl": "https://local-domains-1.base44.app",
+      "thumb": "",
+      "screenshots": [
+        {
+          "src": "/projects/local-domains/signin.webp",
+          "caption": "Public sign-in screen of the live app. Other screens sit behind login and were not captured."
+        }
+      ],
+      "features": [
+        "Business website and service showcase",
+        "Service request management",
+        "Web and mobile application requests",
+        "AI advertising video services",
+        "Business promotion services",
+        "AI-powered idea analyzer",
+        "Business improvement consultation booking",
+        "Multilingual AI assistant with voice interaction",
+        "Customer project dashboards",
+        "Admin management dashboard",
+        "Team management and role-based access",
+        "Task board and daily team reports"
+      ],
+      "overview": "Local Domains (NexusCore Business Solutions) is a business-services platform that lets local businesses showcase services, request digital work and track their projects, while an internal admin side manages teams, tasks and reports.",
+      "problem": "Many local businesses and entrepreneurs don't know which digital services could help them grow, or how to request and follow up on them.",
+      "solution": "One ecosystem where businesses can explore services, submit web, mobile or AI-advertising requests, analyse ideas with AI, book improvement consultations and follow their projects — backed by admin, team and task management.",
+      "workflows": [
+        "A business explores the service showcase and submits a service request.",
+        "An entrepreneur runs an idea through the AI-powered idea analyzer or books a consultation.",
+        "A customer follows their request in a project dashboard.",
+        "The internal team manages roles, a task board and daily reports from the admin dashboard."
+      ],
+      "contribution": "[Editable — describe your personal contribution to this project. Not yet confirmed.]",
+      "stack": "[Editable — technology stack not yet confirmed.]",
+      "challenges": "[Editable — add the key challenges you faced and what you learned while building this project.]",
+      "accent": "#3b82f6",
+      "published": true,
+      "resumeBlurb": "A digital ecosystem for local businesses, technology services and AI-powered business assistance."
+    },
+    {
+      "id": "p3",
+      "slug": "bharat-heritage",
+      "title": "Bharat Heritage / Map My Voyage",
+      "shortTitle": "Bharat Heritage",
+      "categories": [
+        "Travel / Heritage",
+        "AI / Technology",
+        "E-Commerce"
+      ],
+      "status": "deployed",
+      "statusNote": "Deployed product — live at the URL below.",
+      "tagline": "Discovering India's cultural richness through a connected and accessible heritage travel experience.",
+      "description": "An Indian heritage tourism platform for discovering cultural destinations, local experiences and hidden heritage — with an AI travel assistant, trip planning and three interface languages.",
+      "liveUrl": "https://vegan-map-my-voyage.base44.app",
+      "thumb": "/projects/bharat-heritage/home.webp",
+      "screenshots": [
+        {
+          "src": "/projects/bharat-heritage/home.webp",
+          "caption": "Landing page with the AI heritage search and primary navigation."
+        },
+        {
+          "src": "/projects/bharat-heritage/heritage.webp",
+          "caption": "Heritage Sites — searchable destinations with state filter and audio details."
+        },
+        {
+          "src": "/projects/bharat-heritage/events.webp",
+          "caption": "Events & Festivals — filterable cultural celebrations."
+        },
+        {
+          "src": "/projects/bharat-heritage/stories.webp",
+          "caption": "Stories and legends."
+        },
+        {
+          "src": "/projects/bharat-heritage/mobile.webp",
+          "caption": "Mobile layout of the live site."
+        }
+      ],
+      "features": [
+        "Heritage destinations",
+        "Temples and monuments",
+        "3D heritage tours",
+        "Indian states and cultural experiences",
+        "Traditional foods",
+        "Tribal communities",
+        "Festivals and events",
+        "Stories, legends and historical information",
+        "Interactive heritage map",
+        "Google Maps navigation",
+        "AI travel assistant",
+        "English, Hindi and Telugu support",
+        "Trip planning",
+        "Hotels, transport and guide discovery",
+        "Artisan marketplace",
+        "Cart and checkout",
+        "SOS and travel safety planning",
+        "Administrative content management"
+      ],
+      "overview": "Bharat Heritage (Map My Voyage) is a heritage-tourism platform that brings destinations, monuments, food, festivals, stories and trip planning into one place, with English, Hindi and Telugu language options.",
+      "problem": "India's cultural and heritage richness is spread across many sources, making it hard for travellers to discover places, understand their stories and plan a trip around them.",
+      "solution": "A connected platform combining heritage destinations, an interactive map, events, stories, an AI travel assistant and trip planning, plus an artisan marketplace and safety planning tools.",
+      "workflows": [
+        "A traveller searches or asks the AI assistant about a site, temple or food and opens its detail page.",
+        "They browse events and festivals, or explore destinations on the heritage map.",
+        "They generate a trip itinerary with the Trip Planner and discover hotels, transport and guides.",
+        "They can buy artisan products through the cart and checkout flow, and use the SOS and safety planning tools while travelling."
+      ],
+      "contribution": "[Editable — describe your personal contribution to this project. Not yet confirmed.]",
+      "stack": "[Editable — technology stack not yet confirmed.]",
+      "challenges": "[Editable — add the key challenges you faced and what you learned while building this project.]",
+      "accent": "#c2410c",
+      "published": true,
+      "resumeBlurb": "A heritage tourism platform connecting Indian cultural destinations, trip planning and local experiences."
+    },
+    {
+      "id": "p4",
+      "slug": "skills-map",
+      "title": "SKILLS MAP",
+      "shortTitle": "SKILLS MAP",
+      "categories": [
+        "Education",
+        "AI / Technology"
+      ],
+      "status": "deployed",
+      "statusNote": "Deployed product — live at the URL below.",
+      "tagline": "Helping learners map their current abilities, identify skill gaps and build a clearer path toward their career goals.",
+      "description": "An AI-powered academic companion and career development platform that helps learners understand their current abilities and progress toward their career goals.",
+      "liveUrl": "https://sophisticated-skill-map-path.base44.app",
+      "thumb": "/projects/skills-map/home.webp",
+      "screenshots": [
+        {
+          "src": "/projects/skills-map/home.webp",
+          "caption": "Landing page — “Your AI Academic Companion & Career Mentor”."
+        },
+        {
+          "src": "/projects/skills-map/features.webp",
+          "caption": "How it works and the core modules (skill profiling, roadmap, resources, assessment, resume intelligence, opportunities)."
+        },
+        {
+          "src": "/projects/skills-map/mobile.webp",
+          "caption": "Mobile layout of the live site."
+        }
+      ],
+      "features": [
+        "Resume upload and intelligence",
+        "Adaptive skill assessment",
+        "Live competency graph",
+        "Personalized learning roadmap",
+        "Curated learning resources",
+        "Adaptive quizzes",
+        "Career opportunity recommendations",
+        "AI career assistant",
+        "Progress-based guidance"
+      ],
+      "overview": "SKILLS MAP (SkillMap) helps learners see what they know, what they are missing and how to get where they want to go, using AI to build a competency graph from a resume and a short diagnostic.",
+      "problem": "Learners often don't have a clear, personalised picture of their current skills or of the steps needed to reach a career goal, and generic content doesn't close that gap.",
+      "solution": "Upload a resume and take a quick diagnostic to get a competency graph, a personalised milestone-based roadmap, curated resources, adaptive quizzes and AI-driven career guidance that follows progress.",
+      "workflows": [
+        "Upload & assess: the learner uploads a resume and takes a quick diagnostic quiz.",
+        "Get a roadmap: a personalised learning roadmap is generated.",
+        "Learn & test: the learner follows the path with curated resources and adaptive quizzes.",
+        "AI guidance: the AI career assistant recommends opportunities and next steps as progress is made."
+      ],
+      "contribution": "[Editable — describe your personal contribution to this project. Not yet confirmed.]",
+      "stack": "[Editable — technology stack not yet confirmed.]",
+      "challenges": "[Editable — add the key challenges you faced and what you learned while building this project.]",
+      "accent": "#6366f1",
+      "published": true,
+      "resumeBlurb": "An AI-powered academic and career companion with adaptive assessments, competency mapping and personalized learning roadmaps."
+    },
+    {
+      "id": "p5",
+      "slug": "nuro-ai",
+      "title": "NURO.AI",
+      "shortTitle": "NURO.AI",
+      "categories": [
+        "Education",
+        "AI / Technology"
+      ],
+      "status": "deployed",
+      "statusNote": "Deployed product — live at the URL below. The app opens at a sign-in screen, so internal screens are not shown.",
+      "tagline": "Bringing learning, career development and student productivity together in one connected platform.",
+      "description": "An all-in-one student learning and personal growth platform covering academic learning, competitive exam preparation and career development, with AI mentoring and gamification.",
+      "liveUrl": "https://nuroai.base44.app",
+      "thumb": "",
+      "screenshots": [
+        {
+          "src": "/projects/nuro-ai/signin.webp",
+          "caption": "Public sign-in screen of the live app. Other screens sit behind login and were not captured."
+        }
+      ],
+      "features": [
+        "Student learning dashboard",
+        "Courses by academic level and subject",
+        "Chapter-based learning",
+        "Audio learning",
+        "AI-powered quizzes",
+        "Course and lesson creation",
+        "Notes and learning resources",
+        "Competitive exam preparation",
+        "Career and certification opportunities",
+        "Internship and placement discovery",
+        "Student communities",
+        "Study groups and discussion",
+        "AI Mentor",
+        "AI Friend",
+        "Study productivity tools",
+        "Tasks and study routines",
+        "Gamification: XP, streaks and badges"
+      ],
+      "overview": "NURO.AI combines a student learning dashboard, structured courses, AI mentoring, exam preparation, career discovery and productivity tools in a single platform.",
+      "problem": "Students usually juggle separate tools for coursework, exam preparation, career exploration and study planning, which fragments their learning and motivation.",
+      "solution": "One connected platform for chapter-based and audio learning, AI quizzes and mentors, competitive-exam and career resources, communities and study groups, plus tasks, routines and gamified progress.",
+      "workflows": [
+        "A student opens the dashboard and continues a course by subject and level.",
+        "They take AI-powered quizzes and ask the AI Mentor or AI Friend for help.",
+        "They plan tasks and study routines and earn XP, streaks and badges.",
+        "They explore exam preparation, certifications, internships and placements, and join study groups."
+      ],
+      "contribution": "[Editable — describe your personal contribution to this project. Not yet confirmed.]",
+      "stack": "[Editable — technology stack not yet confirmed.]",
+      "challenges": "[Editable — add the key challenges you faced and what you learned while building this project.]",
+      "accent": "#8b5cf6",
+      "published": true,
+      "resumeBlurb": "A student learning and personal growth platform combining education, competitive exam preparation, career discovery and AI assistance."
+    },
+    {
+      "id": "p6",
+      "slug": "local-marts",
+      "title": "Local Marts",
+      "shortTitle": "Local Marts",
+      "categories": [
+        "E-Commerce",
+        "Business Solutions"
+      ],
+      "status": "coming-soon",
+      "statusNote": "Coming soon — the live URL has not been supplied yet.",
+      "tagline": "Connecting nearby shops and customers through a convenient online ordering experience.",
+      "description": "A local commerce platform designed to connect nearby shops and customers through a convenient online ordering experience.",
+      "liveUrl": "",
+      "thumb": "",
+      "screenshots": [],
+      "features": [
+        "Local store discovery",
+        "Product browsing",
+        "Customer shopping experience",
+        "Online ordering",
+        "Digital connection between local retailers and customers"
+      ],
+      "overview": "Local Marts is a local commerce platform concept that helps customers discover nearby shops, browse products and order online.",
+      "problem": "Neighbourhood retailers and nearby customers often lack a simple digital channel to find each other and transact.",
+      "solution": "An online ordering experience that links local stores with customers through store discovery, product browsing and ordering.",
+      "workflows": [
+        "A customer discovers nearby stores.",
+        "They browse products from a local shop.",
+        "They place an order online."
+      ],
+      "contribution": "[Editable — describe your personal contribution to this project. Not yet confirmed.]",
+      "stack": "[Editable — technology stack not yet confirmed.]",
+      "challenges": "[Editable — add the key challenges you faced and what you learned while building this project.]",
+      "accent": "#0ea5e9",
+      "published": true,
+      "resumeBlurb": "A local commerce concept connecting nearby shops with customers through online product discovery and ordering."
+    },
+    {
+      "id": "p7",
+      "slug": "ecotriage",
+      "title": "EcoTriage",
+      "shortTitle": "EcoTriage",
+      "categories": [
+        "Social Impact",
+        "Government / Civic Tech"
+      ],
+      "status": "concept",
+      "statusNote": "Project concept / development showcase. Current implementation and live link are not yet confirmed.",
+      "tagline": "Offline-first hazard mapping for disaster-response coordination.",
+      "description": "An offline-first emergency hazard mapping concept designed to help municipal field officers and clearance squads identify and coordinate road obstacles during disasters when cellular networks are unavailable.",
+      "liveUrl": "",
+      "thumb": "",
+      "screenshots": [],
+      "features": [
+        "Emergency hazard reporting",
+        "Geotagged obstacle information",
+        "Offline-first interaction",
+        "SMS and mesh-based communication concept",
+        "Municipal response coordination",
+        "Support for road clearance and emergency movement"
+      ],
+      "overview": "EcoTriage is a concept for an offline-first tool that lets field officers record and share road hazards when networks are down, so clearance squads can prioritise and coordinate.",
+      "problem": "During disasters, cellular networks can fail exactly when municipal teams most need to know which roads are blocked and where clearance is needed.",
+      "solution": "A concept that combines geotagged hazard reports, offline-first interaction and SMS / mesh-based communication to coordinate municipal road clearance and emergency movement.",
+      "workflows": [
+        "A field officer records a geotagged road obstacle, even without network coverage.",
+        "The report is shared through an SMS / mesh-based communication concept.",
+        "Coordinators see hazards and direct road-clearance squads to support emergency movement."
+      ],
+      "contribution": "[Editable — describe your personal contribution to this project. Not yet confirmed.]",
+      "stack": "[Editable — technology stack not yet confirmed.]",
+      "challenges": "[Editable — add the key challenges you faced and what you learned while building this project.]",
+      "accent": "#16a34a",
+      "published": true,
+      "resumeBlurb": "An offline-first emergency hazard mapping concept for municipal disaster-response coordination."
+    }
+  ],
+  "skills": [
+    {
+      "category": "Programming Languages",
+      "blurb": "Confirmed languages.",
+      "items": [
+        {
+          "name": "Python",
+          "note": "Confirmed"
+        },
+        {
+          "name": "Java",
+          "note": "Confirmed"
+        }
+      ]
+    },
+    {
+      "category": "Web Development",
+      "blurb": "Add confirmed web technologies in Admin → Skills.",
+      "items": []
+    },
+    {
+      "category": "AI and Emerging Technologies",
+      "blurb": "Area of interest: artificial intelligence and emerging technologies. Add confirmed skills in Admin → Skills.",
+      "items": []
+    },
+    {
+      "category": "Tools and Platforms",
+      "blurb": "Add confirmed tools and platforms in Admin → Skills.",
+      "items": []
+    },
+    {
+      "category": "Product Development",
+      "blurb": "Area of interest: turning real-world problems into working products. Add confirmed skills in Admin → Skills.",
+      "items": []
+    },
+    {
+      "category": "Soft Skills",
+      "blurb": "Add confirmed soft skills in Admin → Skills.",
+      "items": []
+    }
+  ],
+  "experience": [
+    {
+      "role": "Google Gemini Student Ambassador",
+      "organization": "Google Gemini",
+      "description": "Conducted sessions introducing students to AI, explaining relevant capabilities and helping participants explore product trials and practical AI applications.",
+      "dates": "[Dates to be added]",
+      "photos": [],
+      "published": true
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Smart India Hackathon — Internal Round",
+      "issuer": "College-level internal selection",
+      "date": "[Date to be added]",
+      "description": "Recognized among the Top 25 teams during the internal Smart India Hackathon selection at college level.",
+      "image": "",
+      "published": true
+    }
+  ],
+  "resume": {
+    "summary": "Second-year Computer Science and Engineering student with a strong interest in software development, artificial intelligence and product innovation. Builds and deploys digital platforms across education, civic technology, business solutions and heritage tourism, focused on practical solutions to real-world problems. Driven by continuous learning, experimentation and turning ideas into meaningful digital experiences.",
+    "educationNote": "Expected graduation year: [to be added]"
+  },
+  "sections": [
+    {
+      "key": "home",
+      "label": "Home",
+      "visible": true
+    },
+    {
+      "key": "about",
+      "label": "About",
+      "visible": true
+    },
+    {
+      "key": "projects",
+      "label": "Projects",
+      "visible": true
+    },
+    {
+      "key": "skills",
+      "label": "Skills",
+      "visible": true
+    },
+    {
+      "key": "experience",
+      "label": "Experience",
+      "visible": true
+    },
+    {
+      "key": "achievements",
+      "label": "Achievements",
+      "visible": true
+    },
+    {
+      "key": "resume",
+      "label": "Resume",
+      "visible": true
+    },
+    {
+      "key": "contact",
+      "label": "Contact",
+      "visible": true
+    }
+  ]
+}
