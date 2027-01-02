@@ -35,36 +35,35 @@ export default function Home() {
   return (
     <>
       <section className="relative flex min-h-[100svh] items-center pb-16 pt-28 sm:pt-32" onPointerMove={(e) => ok && !mobile && setMx({ x: e.clientX / innerWidth - 0.5, y: e.clientY / innerHeight - 0.5 })}>
-        <div className="container-x grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-8">
-          <div className="relative z-10 order-2 lg:order-1">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-[1.2fr_0.95fr] lg:gap-12 xl:gap-16">
+          <div className="relative z-10 order-2 lg:order-1 lg:pr-4">
             <motion.p initial={ok ? { opacity: 0, y: 14 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE, delay: 0.1 }} className="eyebrow mb-5 flex items-center gap-3">
               <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-teal" /></span>
               {profile.headline}
             </motion.p>
-            <h1 className="sr-only">{profile.name} — {profile.heroHeadline}</h1>
-            <motion.div initial={ok ? { opacity: 0, y: 20 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.15 }} aria-hidden className="font-display font-bold leading-none tracking-tighter text-grad" style={{ fontSize: 'clamp(3.2rem, 11vw, 8.5rem)' }}>
+            <motion.div initial={ok ? { opacity: 0, y: 20 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.15 }} aria-hidden className="font-display font-bold leading-none tracking-tighter text-grad" style={{ fontSize: 'clamp(3.2rem, 10.5vw, 8rem)' }}>
               {profile.name.toUpperCase()}
             </motion.div>
-            <SplitHeading as="h2" text={profile.heroHeadline} delay={0.5} gradientFrom={99} className="mt-5 max-w-2xl font-display text-2xl font-semibold leading-tight sm:text-3xl lg:text-4xl" />
-            <motion.p initial={ok ? { opacity: 0, y: 16 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 1.0 }} className="mt-6 max-w-xl text-base leading-relaxed text-mute sm:text-lg">
+            <SplitHeading as="h1" text={profile.heroHeadline} delay={0.5} gradientFrom={99} className="mt-5 max-w-xl font-display text-2xl font-semibold leading-tight sm:text-3xl lg:text-4xl" />
+            <motion.p initial={ok ? { opacity: 0, y: 16 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 1.0 }} className="mt-6 max-w-lg text-base leading-relaxed text-mute sm:text-lg">
               {profile.heroDescription}
             </motion.p>
-            <motion.div initial={ok ? { opacity: 0, y: 16 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 1.15 }} className="mt-9 flex flex-wrap gap-3">
-              <Link to="/projects" className="btn-primary group">
-                Explore My Work <ArrowDown size={16} className="transition-transform duration-300 group-hover:translate-y-0.5" />
+            <motion.div initial={ok ? { opacity: 0, y: 16 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 1.15 }} className="mt-9 flex flex-wrap gap-2.5 lg:flex-nowrap">
+              <Link to="/projects" className="btn-primary group whitespace-nowrap !px-5 !text-[13px]">
+                Explore My Work <ArrowDown size={15} className="transition-transform duration-300 group-hover:translate-y-0.5" />
               </Link>
-              <a href={profile.resumePdf} download className="btn-ghost group">
-                <Download size={16} className="transition-transform duration-300 group-hover:translate-y-0.5" /> Download Resume
+              <a href={profile.resumePdf} download className="btn-ghost group whitespace-nowrap !px-5 !text-[13px]">
+                <Download size={15} className="transition-transform duration-300 group-hover:translate-y-0.5" /> Download Resume
               </a>
-              <Link to="/contact" className="btn-ghost group">
-                Let&apos;s Connect <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <Link to="/contact" className="btn-ghost group whitespace-nowrap !px-5 !text-[13px]">
+                Let&apos;s Connect <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
             </motion.div>
           </div>
 
-          <div className="relative order-1 mx-auto w-full max-w-[420px] lg:order-2 lg:max-w-[500px]">
+          <div className="relative order-1 mx-auto w-full max-w-[420px] lg:order-2 lg:max-w-[460px]">
             {!low && (
-              <div aria-hidden className="pointer-events-none absolute -inset-[18%] z-0">
+              <div aria-hidden className="pointer-events-none absolute -inset-[10%] z-0 overflow-hidden">
                 <Suspense fallback={null}>
                   <Hero3D simple={mobile} />
                 </Suspense>
@@ -75,6 +74,13 @@ export default function Home() {
                 <div className="relative overflow-hidden rounded-[calc(2rem-1px)] bg-ink-900">
                   <img src={profile.photo} alt={`Portrait of ${profile.name}`} width={899} height={1124} fetchPriority="high" className="aspect-[4/5] w-full object-cover object-[50%_20%]" />
                   <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent" />
+                  <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+                    {['Python', 'Java'].map((t, i) => (
+                      <motion.span key={t} className="glass rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide text-fg shadow-lg" animate={ok ? { y: [0, -4, 0] } : undefined} transition={{ duration: 4.5 + i, repeat: Infinity, ease: 'easeInOut' }}>
+                        {t}
+                      </motion.span>
+                    ))}
+                  </div>
                   <div className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-2xl glass px-4 py-3">
                     <div>
                       <p className="font-display text-base font-semibold">{profile.name}</p>
@@ -84,11 +90,6 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              {['Python', 'Java'].map((t, i) => (
-                <motion.span key={t} aria-hidden className="glass absolute hidden rounded-full px-3.5 py-1.5 text-xs font-semibold sm:block" style={{ [i ? 'right' : 'left']: '-6%', top: i ? '62%' : '14%' }} animate={ok ? { y: [0, -8, 0] } : undefined} transition={{ duration: 5 + i, repeat: Infinity, ease: 'easeInOut' }}>
-                  {t}
-                </motion.span>
-              ))}
             </motion.div>
           </div>
         </div>
@@ -137,7 +138,7 @@ export default function Home() {
           {about.interests.slice(0, 4).map((t, i) => (
             <Reveal key={t} delay={i * 0.08}>
               <div className="glass group h-full rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:border-electric/50">
-                <span className="font-display text-sm text-teal">0{i + 1}</span>
+                <span className="font-display text-sm font-semibold tabular-nums tracking-normal text-teal">0{i + 1}</span>
                 <p className="mt-6 font-display text-xl font-semibold">{t}</p>
               </div>
             </Reveal>

@@ -93,7 +93,7 @@ export default function Navbar({ theme, toggleTheme }: { theme: string; toggleTh
             ))}
           </ul>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               onClick={onToggleBgm}
               aria-label={bgmOn ? 'Mute ambient sound' : 'Play ambient sound'}
@@ -117,7 +117,7 @@ export default function Navbar({ theme, toggleTheme }: { theme: string; toggleTh
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="grid h-11 w-11 place-items-center rounded-full hover:bg-fg/10 xl:hidden"
+              className="relative z-10 grid h-10 w-10 place-items-center rounded-full bg-ink-900/60 hover:bg-fg/10 xl:hidden"
             >
               {open ? <X size={22} /> : <Menu size={22} />}
             </button>

@@ -30,11 +30,13 @@ export default function ProjectVisual({ project, src, alt, className = '', zoom 
       ) : (
         <div className="grid h-full w-full place-items-center p-6 text-center" style={{ background: `radial-gradient(circle at 30% 20%, ${project.accent}55, transparent 60%), radial-gradient(circle at 80% 90%, #8b5cf644, transparent 55%), rgb(var(--c-bg2))` }}>
           <div>
-            <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl border border-white/15 font-display text-2xl font-bold" style={{ background: `${project.accent}33` }}>
+            <div aria-hidden="true" className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl border border-white/15 font-display text-2xl font-bold" style={{ background: `${project.accent}33` }}>
               {project.shortTitle.charAt(0)}
             </div>
             <p className="font-display text-lg font-semibold">{project.shortTitle}</p>
-            <p className="mt-1 text-xs text-mute">Screenshot placeholder — add one in Admin → Projects</p>
+            <p className="mt-1 text-xs text-mute">
+              {project.status === 'deployed' ? 'Live application · Preview behind login' : project.status === 'coming-soon' ? 'Preview coming soon' : 'Concept showcase'}
+            </p>
           </div>
         </div>
       )}
