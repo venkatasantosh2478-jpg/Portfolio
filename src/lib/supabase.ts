@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 
-const clean = (v?: string) => (v || '').trim().replace(/^['"]|['"]$/g, '');
+const clean = (v?: string) => (v || '').trim().replace(/^['"]|['"]$/g, '').split(/\s+/)[0] || '';
 const url = clean(import.meta.env.VITE_SUPABASE_URL as string | undefined);
 const anon = clean(import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined);
 
