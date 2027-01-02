@@ -51,7 +51,7 @@ export default function Intro({ onDone, replayKey = 0 }: { onDone: () => void; r
       setNeedsGesture(false);
       return;
     }
-    const ok = await startBgm(0.6, 0.55);
+    const ok = await startBgm(4.6, 0.78, 0.06);
     setSoundOn(ok);
     setNeedsGesture(!ok);
   };
@@ -64,8 +64,8 @@ export default function Intro({ onDone, replayKey = 0 }: { onDone: () => void; r
     if (!show) return;
     let alive = true;
 
-    // Default listen: try starting BGM immediately.
-    startBgm(0.7, 0.55).then((ok) => {
+    // Default listen: start gently from 0:00 and gradually build volume across the intro.
+    startBgm(4.6, 0.78, 0.06).then((ok) => {
       if (!alive) return;
       setSoundOn(ok);
       setNeedsGesture(!ok);
@@ -74,7 +74,7 @@ export default function Intro({ onDone, replayKey = 0 }: { onDone: () => void; r
     // If the browser blocks autoplay, unlock BGM on the very first interaction anywhere on the intro.
     const unlock = () => {
       if (finishedRef.current) return;
-      startBgm(0.5, 0.55).then((ok) => {
+      startBgm(4.2, 0.78, 0.08).then((ok) => {
         if (!alive) return;
         if (ok) {
           setSoundOn(true);

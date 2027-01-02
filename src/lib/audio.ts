@@ -22,17 +22,18 @@ function clearFade() {
   }
 }
 
-function fadeTo(target: number, durationSeconds: number, onDone?: () => void) {
+function fadeTo(target: number, durationSeconds: number, onDone?: () => void, easeIn = false) {
   const a = ensureAudio();
   clearFade();
-  const steps = Math.max(1, Math.round(durationSeconds * 25));
+  const steps = Math.max(1, Math.round(durationSeconds * 30));
   const start = a.volume;
   let i = 0;
   fadeTimer = window.setInterval(() => {
     i += 1;
-    const t = Math.min(1, i / steps);
+    const raw = Math.min(1, i / steps);
+    const t = easeIn ? raw * raw * 0.65 + raw * 0.35 : raw;
     a.volume = Math.max(0, Math.min(1, start + (target - start) * t));
-    if (t >= 1) {
+    if (raw >= 1) {
       clearFade();
       onDone?.();
     }
@@ -43,15 +44,18 @@ export function isBgmPlaying() {
   return el !== null && !el.paused && !el.ended;
 }
 
-export async function startBgm(fadeSeconds = 0.7, volume = 0.55): Promise<boolean> {
+/** Starts right from 0:00 at a soft level and swells smoothly across the intro duration. */
+export async function startBgm(swellSeconds = 4.6, peakVolume = 0.78, startVolume = 0.06): Promise<boolean> {
   try {
     const a = ensureAudio();
     if (a.paused) {
       a.currentTime = 0;
-      a.volume = 0;
+      a.volume = startVolume;
       await a.play();
+    } else {
+      a.volume = Math.min(a.volume, startVolume);
     }
-    fadeTo(volume, fadeSeconds);
+    fadeTo(peakVolume, swellSeconds, undefined, true);
     return true;
   } catch {
     return false;

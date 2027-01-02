@@ -38,7 +38,7 @@ export default function App({ preview }: { preview: boolean }) {
   const done = useCallback(() => setIntroDone(true), []);
   const onReplayIntro = useCallback(() => {
     // Calling startBgm() inside the click gesture lets browsers play audio immediately with sound on.
-    startBgm(0.5, 0.55);
+    startBgm(4.6, 0.78, 0.06);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     setReplayKey((k) => k + 1);
   }, []);
