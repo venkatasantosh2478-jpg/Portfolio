@@ -13,14 +13,50 @@
   color-scheme: dark;
 }
 [data-theme='light'] {
-  --c-bg: 246 248 252;
-  --c-bg2: 236 240 248;
+  --c-bg: 245 247 252;
+  --c-bg2: 235 240 250;
   --c-surface: 255 255 255;
-  --c-fg: 12 16 30;
-  --c-mute: 88 98 120;
-  --c-line: 12 16 30 / 0.1;
+  --c-fg: 15 23 42;
+  --c-mute: 71 85 105;
+  --c-line: 15 23 42 / 0.11;
   color-scheme: light;
 }
+
+/* Crisp light-mode contrast adjustments */
+[data-theme='light'] .glass {
+  background: rgb(255 255 255 / 0.82);
+  border-color: rgb(15 23 42 / 0.1);
+  box-shadow: 0 12px 36px -18px rgb(15 23 42 / 0.14);
+}
+[data-theme='light'] .text-teal { color: #0e7490; }
+[data-theme='light'] .eyebrow { color: #0e7490; }
+[data-theme='light'] .text-grad {
+  background: linear-gradient(100deg, #1d4ed8 0%, #6d28d9 55%, #0e7490 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme='light'] .bg-teal { background-color: #0891b2; }
+[data-theme='light'] .bg-emerald-400\/10 { background-color: rgb(16 185 129 / 0.14); }
+[data-theme='light'] .bg-amber-400\/10 { background-color: rgb(245 158 11 / 0.16); }
+[data-theme='light'] .bg-violet-400\/10 { background-color: rgb(139 92 246 / 0.14); }
+[data-theme='light'] .bg-sky-400\/10 { background-color: rgb(14 165 233 / 0.14); }
+[data-theme='light'] .border-emerald-400\/30 { border-color: rgb(5 150 105 / 0.35); }
+[data-theme='light'] .border-amber-400\/30 { border-color: rgb(217 119 6 / 0.35); }
+[data-theme='light'] .border-violet-400\/30 { border-color: rgb(109 40 217 / 0.35); }
+[data-theme='light'] .border-sky-400\/30 { border-color: rgb(2 132 199 / 0.35); }
+[data-theme='light'] .text-emerald-300 { color: #047857; }
+[data-theme='light'] .text-amber-300 { color: #b45309; }
+[data-theme='light'] .text-amber-200\/90 { color: #92400e; }
+[data-theme='light'] .text-violet-300 { color: #6d28d9; }
+[data-theme='light'] .text-sky-300 { color: #0369a1; }
+[data-theme='light'] .text-rose-300, [data-theme='light'] .text-rose-400 { color: #be123c; }
+[data-theme='light'] .ring-white\/10, [data-theme='light'] .ring-white\/5 { --tw-ring-color: rgb(15 23 42 / 0.1); }
+[data-theme='light'] .border-white\/15 { border-color: rgb(15 23 42 / 0.14); }
+[data-theme='light'] .grid-bg { opacity: 0.45; }
+[data-theme='light'] .btn-ghost { background: rgb(255 255 255 / 0.8); border-color: rgb(15 23 42 / 0.14); color: rgb(15 23 42); }
+[data-theme='light'] .btn-ghost:hover { border-color: rgb(37 99 235 / 0.55); background: #fff; }
+[data-theme='light'] footer { background: rgb(238 242 249); }
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {

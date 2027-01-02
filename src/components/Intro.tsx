@@ -13,7 +13,7 @@ const DURATION_MS = 5600;
  * Audio fades out cleanly as soon as the intro ends or is skipped.
  * Skipped automatically for returning visitors and prefers-reduced-motion users.
  */
-export default function Intro({ onDone }: { onDone: () => void }) {
+export default function Intro({ onDone, replayKey = 0 }: { onDone: () => void; replayKey?: number }) {
   const { content } = useContent();
   const [show, setShow] = useState(() => {
     try {
@@ -25,6 +25,13 @@ export default function Intro({ onDone }: { onDone: () => void }) {
   const [needsGesture, setNeedsGesture] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const finishedRef = useRef(false);
+
+  // Triggered when the user clicks "Replay intro" in the footer.
+  useEffect(() => {
+    if (replayKey === 0) return;
+    finishedRef.current = false;
+    setShow(true);
+  }, [replayKey]);
 
   const finish = useCallback(() => {
     if (finishedRef.current) return;
@@ -76,6 +83,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
       });
     };
     window.addEventListener('pointerdown', unlock, { once: true });
+    window.addEventListener('touchstart', unlock, { once: true });
     window.addEventListener('keydown', unlock, { once: true });
 
     const t = window.setTimeout(finish, DURATION_MS);
@@ -89,13 +97,14 @@ export default function Intro({ onDone }: { onDone: () => void }) {
       alive = false;
       clearTimeout(t);
       window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('touchstart', unlock);
       window.removeEventListener('keydown', unlock);
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
       // Always guarantee BGM stops after the intro closes.
       stopBgm(0.8);
     };
-  }, [show, finish]);
+  }, [show, replayKey, finish]);
 
   // Cinematic warp-streak starfield
   useEffect(() => {

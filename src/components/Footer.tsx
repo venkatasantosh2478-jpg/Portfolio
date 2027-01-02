@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUp, ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Mail, RotateCcw } from 'lucide-react';
 import { useContent } from '../lib/content';
 import { GitHubIcon, LinkedInIcon, BrandMark } from './icons';
 import { EASE, useMotionOk } from './motion';
@@ -16,7 +16,7 @@ function Social({ href, label, children }: { href: string; label: string; childr
   );
 }
 
-export default function Footer() {
+export default function Footer({ onReplayIntro }: { onReplayIntro?: () => void }) {
   const { content } = useContent();
   const { profile, projects } = content;
   const ok = useMotionOk();
@@ -106,9 +106,19 @@ export default function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-4 border-t hairline py-6 text-sm text-mute sm:flex-row">
           <p>© {year} Santosh. All Rights Reserved.</p>
-          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border hairline px-4 transition hover:border-electric hover:text-fg">
-            Back to top <ArrowUp size={16} className="transition-transform group-hover:-translate-y-1" />
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            {onReplayIntro && (
+              <button
+                onClick={onReplayIntro}
+                className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border hairline px-4 transition hover:border-electric hover:text-fg"
+              >
+                <RotateCcw size={15} className="transition-transform duration-500 group-hover:-rotate-180" /> Replay intro
+              </button>
+            )}
+            <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border hairline px-4 transition hover:border-electric hover:text-fg">
+              Back to top <ArrowUp size={16} className="transition-transform group-hover:-translate-y-1" />
+            </button>
+          </div>
         </div>
       </motion.div>
     </footer>

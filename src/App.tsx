@@ -18,6 +18,7 @@ import Resume from './pages/Resume';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 import { ADMIN_SHORTCUT } from './lib/supabase';
+import { startBgm } from './lib/audio';
 
 const Admin = lazy(() => import('./admin/Admin'));
 
@@ -32,8 +33,15 @@ export default function App({ preview }: { preview: boolean }) {
   const nav = useNavigate();
   const ok = useMotionOk();
   const [introDone, setIntroDone] = useState(false);
+  const [replayKey, setReplayKey] = useState(0);
   const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') || 'dark');
   const done = useCallback(() => setIntroDone(true), []);
+  const onReplayIntro = useCallback(() => {
+    // Calling startBgm() inside the click gesture lets browsers play audio immediately with sound on.
+    startBgm(0.5, 0.55);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    setReplayKey((k) => k + 1);
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -64,7 +72,7 @@ export default function App({ preview }: { preview: boolean }) {
     <>
       <Background />
       <ScrollProgress />
-      {!preview && <Intro onDone={done} />}
+      {!preview && <Intro onDone={done} replayKey={replayKey} />}
       {preview && <span className="fixed left-3 top-20 z-[60] rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-black">DRAFT PREVIEW</span>}
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-black">Skip to content</a>
       <Navbar theme={theme} toggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))} />
@@ -90,7 +98,7 @@ export default function App({ preview }: { preview: boolean }) {
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
-          <Footer />
+          <Footer onReplayIntro={onReplayIntro} />
         </motion.main>
       </AnimatePresence>
     </>
