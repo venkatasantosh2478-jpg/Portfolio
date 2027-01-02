@@ -33,7 +33,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
       setSoundOn(false);
       return;
     }
-    const ok = await startBgm(1.2, 0.14);
+    const ok = await startBgm(0.8, 0.48);
     setSoundOn(ok);
     if (ok) playIntroChime();
   };
@@ -45,7 +45,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
   useEffect(() => {
     if (!show) return;
     // Try starting ambient BGM immediately; browsers may block until first click/tap.
-    startBgm(1.8, 0.14).then((ok) => {
+    startBgm(1.0, 0.48).then((ok) => {
       setSoundOn(ok);
       if (ok) setTimeout(playIntroChime, 800);
     });

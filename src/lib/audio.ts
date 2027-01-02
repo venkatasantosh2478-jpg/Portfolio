@@ -1,117 +1,70 @@
-// Lightweight cinematic ambient synth built with the Web Audio API.
-// Zero external MP3s, zero copyright risk, instant start, smooth fade in/out.
+// Plays the uploaded cinematic soundtrack (/intro-bgm.mp3) with smooth fade-in/fade-out.
 
-let ctx: AudioContext | null = null;
-let master: GainNode | null = null;
-let oscs: OscillatorNode[] = [];
-let lfo: OscillatorNode | null = null;
-let active = false;
+const SRC = '/intro-bgm.mp3';
+let el: HTMLAudioElement | null = null;
+let fadeTimer: number | null = null;
 
-export function isBgmPlaying() {
-  return active && ctx !== null && ctx.state === 'running';
+function ensureAudio() {
+  if (!el) {
+    el = new Audio(SRC);
+    el.preload = 'auto';
+    el.loop = true;
+    el.volume = 0;
+  }
+  return el;
 }
 
-export async function startBgm(fadeSeconds = 1.6, volume = 0.14): Promise<boolean> {
+function clearFade() {
+  if (fadeTimer !== null) {
+    window.clearInterval(fadeTimer);
+    fadeTimer = null;
+  }
+}
+
+function fadeTo(target: number, durationSeconds: number, onDone?: () => void) {
+  const a = ensureAudio();
+  clearFade();
+  const steps = Math.max(1, Math.round(durationSeconds * 25));
+  const start = a.volume;
+  let i = 0;
+  fadeTimer = window.setInterval(() => {
+    i += 1;
+    const t = Math.min(1, i / steps);
+    a.volume = Math.max(0, Math.min(1, start + (target - start) * t));
+    if (t >= 1) {
+      clearFade();
+      onDone?.();
+    }
+  }, (durationSeconds * 1000) / steps);
+}
+
+export function isBgmPlaying() {
+  return el !== null && !el.paused && !el.ended;
+}
+
+export async function startBgm(fadeSeconds = 1.2, volume = 0.45): Promise<boolean> {
   try {
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return false;
-
-    if (!ctx) {
-      ctx = new AudioCtx();
-      master = ctx.createGain();
-      master.gain.setValueAtTime(0.0001, ctx.currentTime);
-
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(320, ctx.currentTime);
-      filter.Q.setValueAtTime(1.2, ctx.currentTime);
-
-      // Slow filter sweep for atmospheric movement
-      lfo = ctx.createOscillator();
-      const lfoGain = ctx.createGain();
-      lfo.type = 'sine';
-      lfo.frequency.setValueAtTime(0.11, ctx.currentTime);
-      lfoGain.gain.setValueAtTime(220, ctx.currentTime);
-      lfo.connect(lfoGain).connect(filter.frequency);
-      lfo.start();
-
-      // Warm cinematic chord: D2 + A2 + F#3 (soft detuned) + A3 shimmer
-      const freqs: { f: number; type: OscillatorType; g: number; detune?: number }[] = [
-        { f: 73.42, type: 'sine', g: 0.42 },       // D2 sub
-        { f: 110.0, type: 'triangle', g: 0.22 },   // A2 fifth
-        { f: 146.83, type: 'sine', g: 0.18, detune: -5 }, // D3 warm
-        { f: 146.83, type: 'sine', g: 0.18, detune: 5 },  // D3 chorus
-        { f: 220.0, type: 'sine', g: 0.08, detune: 3 },   // A3 shimmer
-        { f: 277.18, type: 'sine', g: 0.05 },      // C#4 maj7 color
-      ];
-
-      oscs = freqs.map(({ f, type, g, detune }) => {
-        const o = ctx!.createOscillator();
-        const og = ctx!.createGain();
-        o.type = type;
-        o.frequency.setValueAtTime(f, ctx!.currentTime);
-        if (detune) o.detune.setValueAtTime(detune, ctx!.currentTime);
-        og.gain.setValueAtTime(g, ctx!.currentTime);
-        o.connect(og).connect(filter);
-        o.start();
-        return o;
-      });
-
-      filter.connect(master).connect(ctx.destination);
+    const a = ensureAudio();
+    if (a.paused) {
+      a.volume = 0;
+      await a.play();
     }
-
-    if (ctx.state === 'suspended') {
-      await ctx.resume();
-    }
-
-    const now = ctx.currentTime;
-    master!.gain.cancelScheduledValues(now);
-    master!.gain.setValueAtTime(Math.max(0.0001, master!.gain.value), now);
-    master!.gain.exponentialRampToValueAtTime(volume, now + fadeSeconds);
-    active = ctx.state === 'running';
-    return active;
+    fadeTo(volume, fadeSeconds);
+    return true;
   } catch {
     return false;
   }
 }
 
-export function playIntroChime() {
-  try {
-    if (!ctx || ctx.state !== 'running' || !master) return;
-    const now = ctx.currentTime;
-    [587.33, 880.0, 1174.66].forEach((freq, i) => {
-      const o = ctx!.createOscillator();
-      const g = ctx!.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(freq, now + i * 0.14);
-      g.gain.setValueAtTime(0.0001, now + i * 0.14);
-      g.gain.exponentialRampToValueAtTime(0.06, now + i * 0.14 + 0.06);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 2.2);
-      o.connect(g).connect(ctx!.destination);
-      o.start(now + i * 0.14);
-      o.stop(now + i * 0.14 + 2.3);
-    });
-  } catch {
-    // Ignore audio errors safely
-  }
-}
+/** Kept as a no-op so Intro.tsx stays clean without overlaying a synthetic chime on the real soundtrack. */
+export function playIntroChime() {}
 
 export function stopBgm(fadeSeconds = 1.2) {
-  active = false;
-  if (!ctx || !master) return;
-  try {
-    const now = ctx.currentTime;
-    master.gain.cancelScheduledValues(now);
-    master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
-    master.gain.exponentialRampToValueAtTime(0.0001, now + fadeSeconds);
-    setTimeout(() => {
-      if (!active && ctx && ctx.state === 'running') {
-        ctx.suspend().catch(() => {});
-      }
-    }, Math.ceil(fadeSeconds * 1000) + 120);
-  } catch {
-    // Ignore
-  }
+  if (!el) return;
+  const a = el;
+  fadeTo(0, fadeSeconds, () => {
+    a.pause();
+  });
 }
 
 export async function toggleBgm(): Promise<boolean> {
@@ -119,5 +72,5 @@ export async function toggleBgm(): Promise<boolean> {
     stopBgm(0.8);
     return false;
   }
-  return startBgm(1.2, 0.11);
+  return startBgm(1.0, 0.42);
 }
