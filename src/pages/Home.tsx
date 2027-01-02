@@ -73,7 +73,7 @@ export default function Home() {
               </div>
             )}
             <motion.div style={ok && !mobile ? { transform: `translate3d(${mx.x * -14}px, ${mx.y * -10}px, 0)` } : undefined} className="relative z-10 transition-transform duration-300 ease-out" initial={ok ? { opacity: 0, scale: 0.94 } : false} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: EASE, delay: 0.3 }}>
-              <div aria-hidden className="portrait-glow absolute -inset-[3px] rounded-[2.15rem] opacity-80 blur-[6px]" />
+              <div aria-hidden className="portrait-glow absolute -inset-[2px] rounded-[2.1rem]" />
               <div className="relative rounded-[2rem] p-[1px]" style={{ background: 'linear-gradient(140deg, rgba(59,130,246,.7), rgba(139,92,246,.5) 50%, rgba(34,211,238,.4))' }}>
                 <div className="relative overflow-hidden rounded-[calc(2rem-1px)] bg-ink-900">
                   <img src={profile.photo} alt={`Portrait of ${profile.name}`} width={899} height={1124} fetchPriority="high" className="aspect-[4/5] w-full object-cover object-[50%_20%]" />

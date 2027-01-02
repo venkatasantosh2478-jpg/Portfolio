@@ -110,7 +110,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
     };
     window.addEventListener('resize', onResize);
 
-    const count = w < 640 ? 110 : 180;
+    const count = w < 640 ? 70 : 110;
     const stars = Array.from({ length: count }, () => ({
       x: (Math.random() - 0.5) * w,
       y: (Math.random() - 0.5) * h,
@@ -167,8 +167,8 @@ export default function Intro({ onDone }: { onDone: () => void }) {
         <motion.div
           key="intro"
           className="fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-[#060914] text-white"
-          exit={{ opacity: 0, scale: 1.12, filter: 'blur(10px)' }}
-          transition={{ duration: 0.95, ease: EASE }}
+          exit={{ opacity: 0, scale: 1.08 }}
+          transition={{ duration: 0.75, ease: EASE }}
           role="dialog"
           aria-label="Introduction"
         >
@@ -176,17 +176,15 @@ export default function Intro({ onDone }: { onDone: () => void }) {
           <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden />
 
           {/* Nebula depth glows */}
-          <motion.div
+          <div
             aria-hidden
-            animate={{ scale: [1, 1.14, 1], opacity: [0.22, 0.34, 0.22] }}
-            transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute h-[68vmin] w-[68vmin] rounded-full bg-electric/30 blur-[130px]"
+            className="pointer-events-none absolute h-[72vmin] w-[72vmin] rounded-full"
+            style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.28) 0%, transparent 66%)' }}
           />
-          <motion.div
+          <div
             aria-hidden
-            animate={{ scale: [1.08, 0.95, 1.08], opacity: [0.16, 0.28, 0.16] }}
-            transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute h-[48vmin] w-[48vmin] translate-x-[10vmin] translate-y-[6vmin] rounded-full bg-violet/30 blur-[110px]"
+            className="pointer-events-none absolute h-[52vmin] w-[52vmin] translate-x-[10vmin] translate-y-[6vmin] rounded-full"
+            style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.26) 0%, transparent 66%)' }}
           />
 
           {/* Orbiting cinematic rings */}
@@ -233,9 +231,9 @@ export default function Intro({ onDone }: { onDone: () => void }) {
                   key={i}
                   aria-hidden
                   className="inline-block bg-gradient-to-b from-white via-white to-blue-200/80 bg-clip-text text-transparent drop-shadow-[0_0_28px_rgba(96,165,250,0.35)]"
-                  initial={{ opacity: 0, y: 50, scale: 0.9, filter: 'blur(14px)' }}
-                  animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-                  transition={{ delay: 0.75 + i * 0.085, duration: 0.95, ease: EASE }}
+                  initial={{ opacity: 0, y: 42, scale: 0.92 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ delay: 0.7 + i * 0.08, duration: 0.8, ease: EASE }}
                 >
                   {l}
                 </motion.span>

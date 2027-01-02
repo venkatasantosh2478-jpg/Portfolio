@@ -65,13 +65,12 @@ export default function Background() {
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-ink-950">
-      <div className="grid-bg absolute inset-0 opacity-60" />
-      <div className="absolute -left-[10%] top-[-10%] h-[55vh] w-[55vw] animate-drift rounded-full bg-electric/[0.13] blur-[130px]" />
-      <div className="absolute -right-[10%] top-[35%] h-[50vh] w-[45vw] animate-drift rounded-full bg-violet/[0.12] blur-[140px]" style={{ animationDelay: '-8s' }} />
-      <div className="absolute bottom-[-15%] left-[25%] h-[40vh] w-[40vw] animate-drift rounded-full bg-teal/[0.07] blur-[140px]" style={{ animationDelay: '-4s' }} />
+      <div className="grid-bg absolute inset-0 opacity-50" />
+      <div className="absolute -left-[10%] top-[-10%] h-[55vh] w-[55vw] rounded-full opacity-90" style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.16) 0%, transparent 68%)' }} />
+      <div className="absolute -right-[10%] top-[35%] h-[50vh] w-[45vw] rounded-full opacity-90" style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.14) 0%, transparent 68%)' }} />
+      <div className="absolute bottom-[-15%] left-[25%] h-[40vh] w-[40vw] rounded-full opacity-80" style={{ background: 'radial-gradient(circle, rgba(34,211,238,0.08) 0%, transparent 68%)' }} />
       <canvas ref={ref} className="absolute inset-0 h-full w-full" />
       <div ref={spot} className="cursor-spot absolute inset-0" />
-      <div className="noise absolute inset-0 opacity-[0.035] mix-blend-overlay" />
     </div>
   );
 }

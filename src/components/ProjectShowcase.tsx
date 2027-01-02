@@ -48,11 +48,9 @@ export function ShowcaseRow({ project: p, index }: { project: Project; index: nu
   const desktop = useMediaQuery('(min-width: 1024px)');
   const fx = ok && desktop;
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], [70, -70]);
+  const y = useTransform(scrollYProgress, [0, 1], [36, -36]);
+  const phoneY = useTransform(scrollYProgress, [0, 1], [60, -40]);
   const flip = index % 2 === 1;
-  const rotate = useTransform(scrollYProgress, [0, 0.5, 1], [flip ? -4 : 4, 0, flip ? 2 : -2]);
-  const phoneY = useTransform(scrollYProgress, [0, 1], [140, -90]);
-  const numY = useTransform(scrollYProgress, [0, 1], [40, -40]);
   const mobileShot = p.screenshots.find((s) => s.src.includes('mobile'));
 
   return (
@@ -62,18 +60,18 @@ export function ShowcaseRow({ project: p, index }: { project: Project; index: nu
       initial={ok ? { opacity: 0 } : false}
       animate={{ opacity: 1 }}
       exit={ok ? { opacity: 0, scale: 0.97 } : undefined}
-      transition={{ duration: 0.5, ease: EASE }}
-      className="relative grid grid-cols-1 items-center gap-8 py-12 sm:gap-10 lg:grid-cols-12 lg:gap-14 lg:py-24"
+      transition={{ duration: 0.45, ease: EASE }}
+      className="relative grid grid-cols-1 items-center gap-8 py-12 sm:gap-10 lg:grid-cols-12 lg:gap-14 lg:py-20"
     >
-      <motion.div style={fx ? { y, rotate } : undefined} className={`group relative min-w-0 lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
-        <div aria-hidden className="absolute -inset-4 -z-10 rounded-[2.5rem] opacity-70 blur-3xl sm:-inset-8" style={{ background: `radial-gradient(60% 60% at 50% 50%, ${p.accent}66, transparent 70%)` }} />
+      <motion.div style={fx ? { y } : undefined} className={`group relative min-w-0 lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
+        <div aria-hidden className="pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] opacity-80" style={{ background: `radial-gradient(65% 65% at 50% 50%, ${p.accent}3d, transparent 72%)` }} />
         <Link to={`/projects/${p.slug}`} aria-label={`${p.title} — open case study`} className="block">
           <motion.div
-            initial={ok ? { clipPath: 'inset(10% 10% 10% 10% round 28px)', opacity: 0, scale: 1.04 } : false}
-            whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 16px)', opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: '-12% 0px' }}
-            transition={{ duration: 1.1, ease: EASE }}
-            className="transition-transform duration-500 ease-out group-hover:-translate-y-1.5"
+            initial={ok ? { opacity: 0, y: 24, scale: 0.98 } : false}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: '-10% 0px' }}
+            transition={{ duration: 0.75, ease: EASE }}
+            className="transition-transform duration-500 ease-out group-hover:-translate-y-1"
           >
             <BrowserFrame project={p} />
           </motion.div>
@@ -88,13 +86,13 @@ export function ShowcaseRow({ project: p, index }: { project: Project; index: nu
       </motion.div>
 
       <div className={`relative min-w-0 lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
-        <motion.span
+        <span
           aria-hidden
-          style={fx ? { y: numY, WebkitTextStroke: '1px rgb(var(--c-fg) / 0.14)' } : { WebkitTextStroke: '1px rgb(var(--c-fg) / 0.14)' }}
+          style={{ WebkitTextStroke: '1px rgb(var(--c-fg) / 0.14)' }}
           className="pointer-events-none absolute -top-12 right-0 select-none font-display text-[6rem] font-bold leading-none text-transparent sm:-top-16 sm:text-[8rem] lg:left-0 lg:right-auto"
         >
           {String(index + 1).padStart(2, '0')}
-        </motion.span>
+        </span>
         <motion.div
           initial={ok ? { opacity: 0, y: 30 } : false}
           whileInView={{ opacity: 1, y: 0 }}
@@ -133,7 +131,7 @@ function StackCard({ p, i, n, progress, ok }: { p: Project; i: number; n: number
   const dim = useTransform(progress, [i / n, 1], [0, (n - 1 - i) * 0.18]);
   return (
     <div className="sticky flex min-h-[78vh] items-start justify-center sm:min-h-[82vh]" style={{ top: `calc(5.5rem + ${i * 18}px)` }}>
-      <motion.div style={ok ? { scale, transformOrigin: 'top center' } : undefined} className="glass relative w-full overflow-hidden rounded-[1.75rem] p-3 sm:rounded-[2rem] sm:p-4">
+      <motion.div style={ok ? { scale, transformOrigin: 'top center' } : undefined} className="relative w-full overflow-hidden rounded-[1.75rem] border hairline bg-ink-900/95 p-3 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)] sm:rounded-[2rem] sm:p-4">
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60" style={{ background: `radial-gradient(70% 80% at 0% 0%, ${p.accent}33, transparent 60%)` }} />
         <div className="relative grid grid-cols-1 items-center gap-5 md:grid-cols-[1.3fr_1fr] md:gap-8">
           <Link to={`/projects/${p.slug}`} className="group block min-w-0" aria-label={`${p.title} — open case study`}>

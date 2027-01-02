@@ -75,7 +75,7 @@ function Scene({ simple }: { simple: boolean }) {
 
 export default function Hero3D({ simple = false }: { simple?: boolean }) {
   return (
-    <Canvas dpr={simple ? 1 : [1, 1.5]} camera={{ position: [0, 0, 7], fov: 45 }} gl={{ alpha: true, antialias: !simple, powerPreference: 'low-power' }} frameloop="always" aria-hidden>
+    <Canvas dpr={simple ? 1 : [1, 1.25]} camera={{ position: [0, 0, 7], fov: 45 }} gl={{ alpha: true, antialias: !simple, powerPreference: 'low-power' }} frameloop="always" aria-hidden>
       <Scene simple={simple} />
     </Canvas>
   );
