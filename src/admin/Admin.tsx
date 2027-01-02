@@ -186,7 +186,7 @@ function Panel({ session }: { session: Session }) {
   async function saveDraft(key: string) {
     if (!supabase) return;
     setBusy(true);
-    const { error } = await supabase.from('site_content').upsert({ key, draft: current(key), updated_at: new Date().toISOString() }, { onConflict: 'key' });
+    const { error } = await supabase.rpc('admin_save_content', { p_key: key, p_draft: current(key), p_publish: false });
     setBusy(false);
     if (error) return flash('err', error.message);
     flash('ok', `Draft saved for “${key}”.`);
@@ -198,7 +198,7 @@ function Panel({ session }: { session: Session }) {
     if (!confirm(`Publish “${key}” to the public website?`)) return;
     setBusy(true);
     const body = current(key);
-    const { error } = await supabase.from('site_content').upsert({ key, draft: body, published: body, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+    const { error } = await supabase.rpc('admin_save_content', { p_key: key, p_draft: body, p_publish: true });
     setBusy(false);
     if (error) return flash('err', error.message);
     flash('ok', `Published “${key}”. Public visitors will see it on next load.`);
