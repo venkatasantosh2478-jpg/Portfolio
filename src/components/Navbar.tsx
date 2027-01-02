@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, Moon, Sun, Volume2, VolumeX, X, ArrowUpRight } from 'lucide-react';
+import { Menu, Moon, Sun, X, ArrowUpRight } from 'lucide-react';
 import { useContent } from '../lib/content';
 import { useNavItems } from '../lib/nav';
-import { isBgmPlaying, toggleBgm } from '../lib/audio';
 import { ADMIN_LOGO_TAPS } from '../lib/supabase';
 import { BrandMark } from './icons';
 
@@ -13,7 +12,6 @@ export default function Navbar({ theme, toggleTheme }: { theme: string; toggleTh
   const LINKS = useNavItems();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [bgmOn, setBgmOn] = useState(false);
   const loc = useLocation();
   const nav = useNavigate();
   const taps = useRef<number[]>([]);
@@ -23,10 +21,8 @@ export default function Navbar({ theme, toggleTheme }: { theme: string; toggleTh
     const on = () => setScrolled(window.scrollY > 24);
     on();
     window.addEventListener('scroll', on, { passive: true });
-    const sync = setInterval(() => setBgmOn(isBgmPlaying()), 1000);
     return () => {
       window.removeEventListener('scroll', on);
-      clearInterval(sync);
     };
   }, []);
   useEffect(() => {
@@ -46,18 +42,13 @@ export default function Navbar({ theme, toggleTheme }: { theme: string; toggleTh
     }
   };
 
-  const onToggleBgm = async () => {
-    const next = await toggleBgm();
-    setBgmOn(next);
-  };
-
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled || open ? 'py-2' : 'py-4'}`}>
       <div className="container-x">
         <nav
           aria-label="Primary"
-          className={`flex items-center justify-between rounded-full px-3 py-2 pl-4 transition-all duration-500 ${
-            scrolled || open ? 'glass shadow-[0_18px_50px_-24px_rgba(0,0,0,0.65)] ring-1 ring-white/5' : 'border border-transparent'
+          className={`flex items-center justify-between rounded-full px-2 py-1.5 pl-3 transition-all duration-500 sm:px-3 sm:py-2 sm:pl-4 ${
+            scrolled || open ? 'glass shadow-[0_18px_50px_-24px_rgba(0,0,0,0.65)] ring-1 ring-white/5' : 'border border-transparent max-xl:bg-ink-950/40 max-xl:backdrop-blur-md'
           }`}
         >
           <Link to="/" onClick={onLogo} className="flex items-center gap-2.5" aria-label="Santosh — home">
@@ -93,23 +84,15 @@ export default function Navbar({ theme, toggleTheme }: { theme: string; toggleTh
             ))}
           </ul>
 
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              onClick={onToggleBgm}
-              aria-label={bgmOn ? 'Mute ambient sound' : 'Play ambient sound'}
-              title={bgmOn ? 'Mute ambient BGM' : 'Play ambient BGM'}
-              className={`grid h-10 w-10 place-items-center rounded-full transition hover:bg-fg/10 ${bgmOn ? 'text-teal' : 'text-mute hover:text-fg'}`}
-            >
-              {bgmOn ? <Volume2 size={18} /> : <VolumeX size={18} />}
-            </button>
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <button
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-              className="grid h-10 w-10 place-items-center rounded-full text-mute transition hover:bg-fg/10 hover:text-fg"
+              className="grid h-11 w-11 place-items-center rounded-full text-mute transition hover:bg-fg/10 hover:text-fg"
             >
               {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
             </button>
-            <Link to="/contact" className="btn-primary group hidden !min-h-[40px] !px-5 sm:inline-flex">
+            <Link to="/contact" className="btn-primary group hidden !min-h-[40px] !px-5 md:inline-flex">
               Let&apos;s Connect <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
             <button
@@ -117,7 +100,7 @@ export default function Navbar({ theme, toggleTheme }: { theme: string; toggleTh
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="relative z-10 grid h-10 w-10 place-items-center rounded-full bg-ink-900/60 hover:bg-fg/10 xl:hidden"
+              className="relative z-10 grid h-11 w-11 place-items-center rounded-full bg-fg/5 ring-1 ring-white/10 hover:bg-fg/10 xl:hidden"
             >
               {open ? <X size={22} /> : <Menu size={22} />}
             </button>

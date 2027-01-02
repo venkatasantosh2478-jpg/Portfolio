@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUpRight, Download, Sparkles } from 'lucide-react';
 import { useContent } from '../lib/content';
 import { useSEO } from '../lib/seo';
 import { EASE, Reveal, SectionTitle, SplitHeading, useLowPower, useMotionOk } from '../components/motion';
-import ProjectCard from '../components/ProjectCard';
+import { Marquee, StackedProjects } from '../components/ProjectShowcase';
 
 const Hero3D = lazy(() => import('../components/Hero3D'));
 
@@ -21,6 +21,8 @@ function useIsMobile() {
   return m;
 }
 
+const MARQUEE = ['Civic Tech', 'AI Experiences', 'Education', 'Heritage Tourism', 'Business Solutions', 'Social Impact', 'Product Building'];
+
 export default function Home() {
   const { content } = useContent();
   const { profile, projects, about } = content;
@@ -29,14 +31,15 @@ export default function Home() {
   const low = useLowPower();
   const mobile = useIsMobile();
   const [mx, setMx] = useState({ x: 0, y: 0 });
-  const featured = projects.filter((p) => p.published).slice(0, 3);
+  // Feature projects that have real screenshots first, so the homepage leads with visuals.
+  const featured = [...projects.filter((p) => p.published)].sort((a, b) => Number(!!b.thumb) - Number(!!a.thumb)).slice(0, 3);
   const deployed = projects.filter((p) => p.published && p.status === 'deployed').length;
 
   return (
     <>
       <section className="relative flex min-h-[100svh] items-center pb-16 pt-28 sm:pt-32" onPointerMove={(e) => ok && !mobile && setMx({ x: e.clientX / innerWidth - 0.5, y: e.clientY / innerHeight - 0.5 })}>
         <div className="container-x grid items-center gap-12 lg:grid-cols-[1.2fr_0.95fr] lg:gap-12 xl:gap-16">
-          <div className="relative z-10 order-2 lg:order-1 lg:pr-4">
+          <div className="relative z-10 lg:pr-4">
             <motion.p initial={ok ? { opacity: 0, y: 14 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE, delay: 0.1 }} className="eyebrow mb-5 flex items-center gap-3">
               <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-teal" /></span>
               {profile.headline}
@@ -48,20 +51,20 @@ export default function Home() {
             <motion.p initial={ok ? { opacity: 0, y: 16 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 1.0 }} className="mt-6 max-w-lg text-base leading-relaxed text-mute sm:text-lg">
               {profile.heroDescription}
             </motion.p>
-            <motion.div initial={ok ? { opacity: 0, y: 16 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 1.15 }} className="mt-9 flex flex-wrap gap-2.5 lg:flex-nowrap">
-              <Link to="/projects" className="btn-primary group whitespace-nowrap !px-5 !text-[13px]">
+            <motion.div initial={ok ? { opacity: 0, y: 16 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 1.15 }} className="mt-9 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:gap-2.5 lg:flex-nowrap">
+              <Link to="/projects" className="btn-primary group w-full whitespace-nowrap !px-5 !text-[13px] sm:w-auto">
                 Explore My Work <ArrowDown size={15} className="transition-transform duration-300 group-hover:translate-y-0.5" />
               </Link>
-              <a href={profile.resumePdf} download className="btn-ghost group whitespace-nowrap !px-5 !text-[13px]">
+              <a href={profile.resumePdf} download className="btn-ghost group w-full whitespace-nowrap !px-5 !text-[13px] sm:w-auto">
                 <Download size={15} className="transition-transform duration-300 group-hover:translate-y-0.5" /> Download Resume
               </a>
-              <Link to="/contact" className="btn-ghost group whitespace-nowrap !px-5 !text-[13px]">
+              <Link to="/contact" className="btn-ghost group w-full whitespace-nowrap !px-5 !text-[13px] sm:w-auto">
                 Let&apos;s Connect <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
             </motion.div>
           </div>
 
-          <div className="relative order-1 mx-auto w-full max-w-[420px] lg:order-2 lg:max-w-[460px]">
+          <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[460px]">
             {!low && (
               <div aria-hidden className="pointer-events-none absolute -inset-[10%] z-0 overflow-hidden">
                 <Suspense fallback={null}>
@@ -70,6 +73,7 @@ export default function Home() {
               </div>
             )}
             <motion.div style={ok && !mobile ? { transform: `translate3d(${mx.x * -14}px, ${mx.y * -10}px, 0)` } : undefined} className="relative z-10 transition-transform duration-300 ease-out" initial={ok ? { opacity: 0, scale: 0.94 } : false} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: EASE, delay: 0.3 }}>
+              <div aria-hidden className="portrait-glow absolute -inset-[3px] rounded-[2.15rem] opacity-80 blur-[6px]" />
               <div className="relative rounded-[2rem] p-[1px]" style={{ background: 'linear-gradient(140deg, rgba(59,130,246,.7), rgba(139,92,246,.5) 50%, rgba(34,211,238,.4))' }}>
                 <div className="relative overflow-hidden rounded-[calc(2rem-1px)] bg-ink-900">
                   <img src={profile.photo} alt={`Portrait of ${profile.name}`} width={899} height={1124} fetchPriority="high" className="aspect-[4/5] w-full object-cover object-[50%_20%]" />
@@ -96,6 +100,8 @@ export default function Home() {
         <div aria-hidden className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-xs uppercase tracking-[0.3em] text-mute lg:block">Scroll</div>
       </section>
 
+      <Marquee items={MARQUEE} />
+
       <section className="container-x py-16 sm:py-24">
         <Reveal>
           <blockquote className="mx-auto max-w-4xl text-center font-display text-2xl font-medium leading-snug sm:text-4xl">
@@ -120,11 +126,7 @@ export default function Home() {
 
       <section className="container-x py-16 sm:py-20">
         <SectionTitle eyebrow="Selected work" title="Products built to solve real problems" sub="Live platforms across civic technology, business, heritage tourism and education." gradientFrom={3} />
-        <div className="grid gap-6 lg:grid-cols-3">
-          {featured.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} />
-          ))}
-        </div>
+        <StackedProjects projects={featured} />
         <Reveal className="mt-10 text-center">
           <Link to="/projects" className="btn-ghost group">
             View all projects <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

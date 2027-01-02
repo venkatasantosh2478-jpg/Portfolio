@@ -76,7 +76,7 @@ export default function App({ preview }: { preview: boolean }) {
           animate={{ opacity: 1, y: 0 }}
           exit={ok ? { opacity: 0, y: -10 } : undefined}
           transition={{ duration: 0.4, ease: EASE }}
-          className="min-h-screen"
+          className="min-h-screen overflow-x-clip"
         >
           <Routes location={loc}>
             <Route path="/" element={<Home />} />

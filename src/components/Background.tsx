@@ -4,8 +4,24 @@ import { useMotionOk, useLowPower } from './motion';
 /** Ambient background: slow light + grid + (optional) light canvas particles. Pure decoration (aria-hidden). */
 export default function Background() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const spot = useRef<HTMLDivElement>(null);
   const ok = useMotionOk();
   const low = useLowPower();
+
+  // Soft spotlight that follows the cursor (fine pointers only; no React re-renders).
+  useEffect(() => {
+    if (!ok || !window.matchMedia('(pointer: fine)').matches) return;
+    let raf = 0;
+    const on = (e: PointerEvent) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        spot.current?.style.setProperty('--mx', `${e.clientX}px`);
+        spot.current?.style.setProperty('--my', `${e.clientY}px`);
+      });
+    };
+    window.addEventListener('pointermove', on, { passive: true });
+    return () => { window.removeEventListener('pointermove', on); cancelAnimationFrame(raf); };
+  }, [ok]);
 
   useEffect(() => {
     const c = ref.current;
@@ -54,6 +70,8 @@ export default function Background() {
       <div className="absolute -right-[10%] top-[35%] h-[50vh] w-[45vw] animate-drift rounded-full bg-violet/[0.12] blur-[140px]" style={{ animationDelay: '-8s' }} />
       <div className="absolute bottom-[-15%] left-[25%] h-[40vh] w-[40vw] animate-drift rounded-full bg-teal/[0.07] blur-[140px]" style={{ animationDelay: '-4s' }} />
       <canvas ref={ref} className="absolute inset-0 h-full w-full" />
+      <div ref={spot} className="cursor-spot absolute inset-0" />
+      <div className="noise absolute inset-0 opacity-[0.035] mix-blend-overlay" />
     </div>
   );
 }

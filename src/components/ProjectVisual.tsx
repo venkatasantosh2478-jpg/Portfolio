@@ -28,8 +28,10 @@ export default function ProjectVisual({ project, src, alt, className = '', zoom 
       {showImg ? (
         <img src={img} alt={alt ?? `${project.title} — screenshot of the live interface`} loading={eager ? 'eager' : 'lazy'} decoding="async" width={1600} height={1000} onError={() => setFailed(true)} className={`h-full w-full object-cover object-top ${zoom ? 'transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]' : ''}`} />
       ) : (
-        <div className="grid h-full w-full place-items-center p-6 text-center" style={{ background: `radial-gradient(circle at 30% 20%, ${project.accent}55, transparent 60%), radial-gradient(circle at 80% 90%, #8b5cf644, transparent 55%), rgb(var(--c-bg2))` }}>
-          <div>
+        <div className="relative grid h-full w-full place-items-center overflow-hidden p-6 text-center" style={{ background: `radial-gradient(circle at 30% 20%, ${project.accent}55, transparent 60%), radial-gradient(circle at 80% 90%, #8b5cf644, transparent 55%), rgb(var(--c-bg2))` }}>
+          <div aria-hidden className="grid-bg absolute inset-0 opacity-70" />
+          <div aria-hidden className="absolute h-40 w-40 rounded-full blur-3xl" style={{ background: `${project.accent}55` }} />
+          <div className="relative">
             <div aria-hidden="true" className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl border border-white/15 font-display text-2xl font-bold" style={{ background: `${project.accent}33` }}>
               {project.shortTitle.charAt(0)}
             </div>

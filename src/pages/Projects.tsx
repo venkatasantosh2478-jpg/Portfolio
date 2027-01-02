@@ -3,7 +3,7 @@ import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import { useContent } from '../lib/content';
 import { useSEO } from '../lib/seo';
 import { SplitHeading, Reveal } from '../components/motion';
-import ProjectCard from '../components/ProjectCard';
+import { ShowcaseRow } from '../components/ProjectShowcase';
 
 const FILTERS = ['All Projects', 'AI / Technology', 'Education', 'Government / Civic Tech', 'Business Solutions', 'Travel / Heritage', 'E-Commerce', 'Social Impact'];
 
@@ -40,10 +40,10 @@ export default function Projects() {
       </div>
 
       <p className="sr-only" aria-live="polite">{list.length} projects shown</p>
-      <motion.div layout className="mt-8 grid gap-6 md:grid-cols-2">
+      <motion.div layout className="mt-6">
         <AnimatePresence mode="popLayout">
           {list.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} />
+            <ShowcaseRow key={p.id} project={p} index={i} />
           ))}
         </AnimatePresence>
       </motion.div>

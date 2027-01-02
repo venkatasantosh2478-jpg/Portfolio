@@ -1,4 +1,5 @@
-// Plays the uploaded cinematic soundtrack (/intro-bgm.mp3) with smooth fade-in/fade-out.
+// Plays the uploaded cinematic soundtrack (/intro-bgm.mp3) during the intro ONLY,
+// with smooth fade-in on open and smooth fade-out when the intro ends.
 
 const SRC = '/intro-bgm.mp3';
 let el: HTMLAudioElement | null = null;
@@ -8,7 +9,7 @@ function ensureAudio() {
   if (!el) {
     el = new Audio(SRC);
     el.preload = 'auto';
-    el.loop = true;
+    el.loop = false;
     el.volume = 0;
   }
   return el;
@@ -42,10 +43,11 @@ export function isBgmPlaying() {
   return el !== null && !el.paused && !el.ended;
 }
 
-export async function startBgm(fadeSeconds = 1.2, volume = 0.45): Promise<boolean> {
+export async function startBgm(fadeSeconds = 0.7, volume = 0.55): Promise<boolean> {
   try {
     const a = ensureAudio();
     if (a.paused) {
+      a.currentTime = 0;
       a.volume = 0;
       await a.play();
     }
@@ -56,21 +58,11 @@ export async function startBgm(fadeSeconds = 1.2, volume = 0.45): Promise<boolea
   }
 }
 
-/** Kept as a no-op so Intro.tsx stays clean without overlaying a synthetic chime on the real soundtrack. */
-export function playIntroChime() {}
-
-export function stopBgm(fadeSeconds = 1.2) {
+export function stopBgm(fadeSeconds = 0.9) {
   if (!el) return;
   const a = el;
   fadeTo(0, fadeSeconds, () => {
     a.pause();
+    a.currentTime = 0;
   });
-}
-
-export async function toggleBgm(): Promise<boolean> {
-  if (isBgmPlaying()) {
-    stopBgm(0.8);
-    return false;
-  }
-  return startBgm(1.0, 0.42);
 }

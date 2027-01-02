@@ -19,6 +19,18 @@ export function useLowPower() {
   return low;
 }
 
+export function useMediaQuery(query: string) {
+  const [m, setM] = useState(false);
+  useEffect(() => {
+    const q = window.matchMedia(query);
+    const f = () => setM(q.matches);
+    f();
+    q.addEventListener('change', f);
+    return () => q.removeEventListener('change', f);
+  }, [query]);
+  return m;
+}
+
 export function Reveal({ children, delay = 0, y = 28, className = '', as = 'div' }: { children: ReactNode; delay?: number; y?: number; className?: string; as?: 'div' | 'li' | 'section' | 'article' }) {
   const ok = useMotionOk();
   const M = (motion as any)[as];

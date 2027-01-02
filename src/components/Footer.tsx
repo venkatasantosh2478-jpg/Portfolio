@@ -51,10 +51,10 @@ export default function Footer() {
 
           <nav aria-label="Footer">
             <h3 className="mb-5 font-display text-sm font-semibold uppercase tracking-[0.2em] text-fg">Navigate</h3>
-            <ul className="space-y-3 text-sm">
+            <ul className="space-y-1.5 text-sm">
               {NAV.map(([l, to]) => (
                 <li key={to}>
-                  <Link to={to} className="text-mute transition-all duration-300 hover:pl-1.5 hover:text-fg">
+                  <Link to={to} className="inline-block py-1 text-mute transition-all duration-300 hover:pl-1.5 hover:text-fg">
                     {l}
                   </Link>
                 </li>
@@ -64,10 +64,10 @@ export default function Footer() {
 
           <div>
             <h3 className="mb-5 font-display text-sm font-semibold uppercase tracking-[0.2em] text-fg">Featured Projects</h3>
-            <ul className="space-y-3 text-sm">
+            <ul className="space-y-1.5 text-sm">
               {featured.map((p) => (
                 <li key={p.slug}>
-                  <Link to={`/projects/${p.slug}`} className="text-mute transition-all duration-300 hover:pl-1.5 hover:text-fg">
+                  <Link to={`/projects/${p.slug}`} className="inline-block py-1 text-mute transition-all duration-300 hover:pl-1.5 hover:text-fg">
                     {p.shortTitle}
                   </Link>
                 </li>
